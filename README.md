@@ -104,8 +104,9 @@ flowchart LR
 
 ```
 
-```mearmaid
+## Architecture Flow
 
+```mermaid
 sequenceDiagram
     participant U as Engineer
     participant L as Laravel (UI)
@@ -145,7 +146,5 @@ sequenceDiagram
 
     F-->>L: job.status = "done"
     L-->>U: Render markdown report (streaming)
-
-
 ```
 
