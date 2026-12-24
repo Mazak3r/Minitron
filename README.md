@@ -103,3 +103,49 @@ flowchart LR
     F --> MACAPI
 
 ```
+
+```mearmaid
+
+sequenceDiagram
+    participant U as Engineer
+    participant L as Laravel (UI)
+    participant F as FastAPI
+    participant O as ZTE OLT (telnet)
+    participant R as Radius (HTTP)
+    participant S as Selenium Worker
+    participant C as CDATA OLT
+
+    U->>L: Type "john_doe" → Enter
+    L->>F: POST /api/search {query}
+    F-->>L: {job_id, status: "pending"}
+    L-->>U: Show typing indicator
+    L->>F: GET /api/jobs/{job_id} (poll 1s)
+
+    F->>F: CSV lookup (Proctor CSV)
+    alt Found in CSV
+        F->>O: telnet → show gpon onu state
+        F->>O: show pon power attenuation
+        F->>O: show gpon onu detail-info
+        F->>R: Diameter lookup (if online + good signal)
+        F-->>L: {blocks: [onu_entry, network_analysis, port_analysis]}
+    else Not in CSV
+        F->>S: POST /scan {search_term}
+        alt Found in Selenium
+            S-->>F: {report, target_ont}
+        else Not in Selenium
+            F->>C: CDATA live scan
+            alt Found in CDATA
+                C-->>F: ONU data
+            else Not in CDATA
+                F->>R: Diameter-only path
+                R-->>F: Account data or "not found"
+            end
+        end
+    end
+
+    F-->>L: job.status = "done"
+    L-->>U: Render markdown report (streaming)
+
+
+```
+
