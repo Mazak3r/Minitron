@@ -31,6 +31,14 @@
   <em>Figure 2: A live diagnostic report streaming in real-time, showing signal strength, location, and Port Analysis.</em>
 </div>
 
+<br>
+
+<div align="center">
+  <img src="docs/arc.png" alt="MINITRON Diagnostic Output" width="800" style="border-radius: 8px; border: 1px solid #30363d;">
+  <br>
+  <em>Figure 3: FULL ARCHITECTURE.</em>
+</div>
+
 ---
 
 ## 🚀 The Problem
